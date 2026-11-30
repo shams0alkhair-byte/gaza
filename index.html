@@ -26,9 +26,6 @@
     .card-head { text-align:center; margin-bottom:18px; }
     .card-head h3 { margin:0 0 6px; font-size:21px; }
     .card-head p { margin:0; color:#708078; font-size:13px; }
-    .upload-row { margin-bottom:14px; display:flex; align-items:center; gap:10px; }
-    .upload-row label { color:#63766d; font-size:13px; white-space:nowrap; }
-    input[type="file"] { width:100%; border:1.5px solid #dfe7e2; border-radius:12px; padding:9px; background:#fff; font:inherit; }
     .fields { display:grid; grid-template-columns:1fr auto; gap:10px; }
     input[type="text"] { width:100%; border:1.5px solid #dfe7e2; border-radius:12px; padding:14px 16px; font:inherit; font-size:16px; outline:none; }
     input[type="text"]:focus { border-color:#7aa889; box-shadow:0 0 0 4px #176b4314; }
@@ -57,7 +54,6 @@
       .card { margin-top:-12px; padding:18px; }
       .fields { grid-template-columns:1fr; }
       button { height:48px; }
-      .upload-row { align-items:stretch; flex-direction:column; }
       .features { grid-template-columns:1fr 1fr; }
     }
   </style>
@@ -73,16 +69,11 @@
     </header>
 
     <section class="hero">
-      <div><span class="eyebrow">فريق إغاثي إنساني</span><h2>معًا نحو الخير والحياة</h2><p>نعمل على تقديم الدعم والمساعدة للمحتاجين في غزة بإصرار وعمل جماعي مستمر، وتوفر هذه الصفحة وسيلة مستقلة لفحص الاستفادة من ملف الفريق المعتمد.</p></div>
+      <div><span class="eyebrow">فريق إغاثي إنساني</span><h2>معًا نحو الخير والحياة</h2><p>نعمل على تقديم الدعم والمساعدة للمحتاجين في غزة بإصرار وعمل جماعي مستمر، ونوفر هذه الصفحة لفحص الاستفادة من قاعدة بيانات الفريق المعتمدة.</p></div>
     </section>
 
     <section class="card">
-      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>ارفع ملف Excel المعتمد أو استخدم الملف المحمّل على الصفحة، ثم أدخل رقم الهوية.</p></div>
-
-      <div class="upload-row">
-        <label for="excelFile">ملف الاستفادة:</label>
-        <input id="excelFile" type="file" accept=".xlsx,.xls">
-      </div>
+      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>أدخل رقم الهوية لعرض الحالة المسجلة في قاعدة بيانات الفريق</p></div>
 
       <div class="fields">
         <input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="رقم الهوية" aria-label="رقم الهوية">
@@ -161,7 +152,6 @@
       }
 
       window.excelColumns = { idColumn, statusColumn };
-      showResult('تم اعتماد ملف Excel بنجاح ويمكن الآن فحص رقم الهوية.', 'success');
     }
 
     async function loadDatabase() {
@@ -173,33 +163,22 @@
       } catch (error) {
         document.getElementById('familiesCount').textContent = '--';
         document.getElementById('individualsCount').textContent = '--';
-        showResult('ارفع ملف Excel المعتمد لبدء الفحص.', 'info');
+        showResult(error.message || 'تعذر تحميل قاعدة بيانات الاستفادة.', 'error');
       }
     }
 
     function checkStatus() {
       const id = normalize(idInput.value);
       if (!id) { showResult('يرجى إدخال رقم الهوية.', 'error'); idInput.focus(); return; }
-      if (!rows.length) { showResult('لم يتم اعتماد ملف Excel بعد.', 'error'); return; }
+      if (!rows.length) { showResult('قاعدة بيانات الاستفادة غير متاحة حاليًا.', 'error'); return; }
 
       const { idColumn, statusColumn } = window.excelColumns;
       const record = rows.find(row => normalize(row[idColumn]) === id);
-      if (!record) { showResult(`رقم الهوية ${id} غير موجود في الملف المعتمد.`, 'error'); return; }
+      if (!record) { showResult(`رقم الهوية ${id} غير موجود في البيانات المعتمدة.`, 'error'); return; }
 
       const status = statusColumn ? String(record[statusColumn] ?? '').trim() : '';
-      showResult(status ? `حالة الاستفادة: ${status}` : 'تم العثور على رقم الهوية في الملف المعتمد.', 'success');
+      showResult(status ? `حالة الاستفادة: ${status}` : 'تم العثور على رقم الهوية في البيانات المعتمدة.', 'success');
     }
-
-    document.getElementById('excelFile').addEventListener('change', async event => {
-      const file = event.target.files[0];
-      if (!file) return;
-      try {
-        const workbook = XLSX.read(await file.arrayBuffer(), { type:'array' });
-        processWorkbook(workbook);
-      } catch (error) {
-        showResult(error.message || 'تعذر قراءة ملف Excel.', 'error');
-      }
-    });
 
     document.getElementById('checkBtn').addEventListener('click', checkStatus);
     idInput.addEventListener('keydown', event => { if (event.key === 'Enter') checkStatus(); });
