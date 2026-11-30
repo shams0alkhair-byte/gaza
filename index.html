@@ -32,10 +32,9 @@
     button { border:0; border-radius:12px; background:var(--gold); color:#fff; font:inherit; font-weight:bold; padding:0 25px; cursor:pointer; }
     button:hover { background:#c79631; }
     #result { margin-top:14px; min-height:36px; border-radius:12px; text-align:center; line-height:1.8; }
-    #result.success, #result.error, #result.info { padding:12px; }
+    #result.success, #result.error { padding:12px; }
     #result.success { background:#edf7f1; color:var(--dark); border:1px solid #bfe0cb; }
     #result.error { background:#fff6f3; color:#9b3d30; border:1px solid #f1c9be; }
-    #result.info { background:#f4f7f5; color:#52635b; border:1px solid #dde7e1; }
     .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
     .stat { background:#edf5ef; border:1px solid #d7e7dc; border-radius:14px; padding:15px 10px; text-align:center; }
     .stat strong { display:block; color:var(--green); font-size:28px; }
@@ -43,6 +42,9 @@
     .features { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0 28px; }
     .feature { background:#fff; border:1px solid #e8ede9; border-radius:15px; padding:17px 9px; text-align:center; font-size:14px; font-weight:bold; }
     .feature b { display:block; color:var(--green); font-size:22px; margin-bottom:5px; }
+    .contact { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 14px; background:#fff; border:1px solid #e8ede9; border-radius:15px; padding:18px; margin-bottom:28px; direction:rtl; }
+    .contact a { color:var(--green); text-decoration:none; font-weight:bold; direction:ltr; }
+    .contact a:hover { text-decoration:underline; }
     footer { border-top:1px solid #dde6df; padding:17px 0; text-align:center; color:#718078; font-size:13px; }
     @media(max-width:700px) {
       .page { padding:18px 12px; }
@@ -55,6 +57,7 @@
       .fields { grid-template-columns:1fr; }
       button { height:48px; }
       .features { grid-template-columns:1fr 1fr; }
+      .contact { flex-direction:column; align-items:center; text-align:center; }
     }
   </style>
 </head>
@@ -63,7 +66,7 @@
   <main class="page">
     <header>
       <div class="brand">
-        <img class="logo" src="" alt="شعار فريق شمس الخير">
+        <img class="logo" src="https://scontent.fjrs25-1.fna.fbcdn.net/v/t39.30808-6/763098482_1346613160918512_2508498599261739170_n.jpg" alt="شعار فريق شمس الخير">
         <div><h1>فريق شمس الخير</h1><p>فريق إغاثي من فلسطين – قطاع غزة</p></div>
       </div>
     </header>
@@ -73,14 +76,12 @@
     </section>
 
     <section class="card">
-      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>أدخل رقم الهوية لعرض الحالة المسجلة في قاعدة بيانات الفريق</p></div>
-
+      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>أدخل رقم الهوية لعرض الحالة المسجلة في قاعدة البيانات</p></div>
       <div class="fields">
         <input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="رقم الهوية" aria-label="رقم الهوية">
         <button id="checkBtn" type="button">فحص الحالة</button>
       </div>
       <div id="result" role="status" aria-live="polite"></div>
-
       <div class="stats" aria-label="إحصاءات المستفيدين">
         <div class="stat"><strong id="familiesCount">--</strong><span>عدد الأسر المستفيدة</span></div>
         <div class="stat"><strong id="individualsCount">--</strong><span>عدد الأفراد المستفيدين من الفريق</span></div>
@@ -93,6 +94,16 @@
       <div class="feature"><b>♥</b>الدعم النفسي والاجتماعي</div>
       <div class="feature"><b>⌖</b>أنشطة تنموية</div>
     </section>
+
+    <section class="contact" aria-label="بيانات التواصل">
+      <strong>التواصل:</strong>
+      <a href="https://www.facebook.com/Shams0AlKhair" target="_blank" rel="noopener noreferrer">فيسبوك</a>
+      <a href="https://www.instagram.com/shamsalkhair.gaza" target="_blank" rel="noopener noreferrer">إنستغرام</a>
+      <a href="https://t.me/shamsalkhair" target="_blank" rel="noopener noreferrer">تيليغرام</a>
+      <a href="https://wa.me/970597612206" target="_blank" rel="noopener noreferrer">واتساب: 00970 597 612206</a>
+      <a href="mailto:Shamsalkhair@hotmail.com">Shamsalkhair@hotmail.com</a>
+    </section>
+
     <footer>فريق شمس الخير | نعمل من أجل الخير والمساعدة</footer>
   </main>
 
@@ -122,59 +133,49 @@
       result.className = type || '';
     }
 
-    function findHeader(headers, words) {
-      return headers.find(header => {
-        const name = normalize(header);
-        return words.every(word => name.includes(normalize(word)));
-      });
-    }
-
-    function processWorkbook(workbook) {
-      rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
-      if (!rows.length) throw new Error('الملف لا يحتوي على بيانات');
-
-      const headers = Object.keys(rows[0]);
-      const idColumn = findHeader(headers, ['هوية']) || findHeader(headers, ['رقم']);
-      const statusColumn = findHeader(headers, ['استفادة']) || findHeader(headers, ['حالة']);
-      const individualsColumn = headers.find(header => {
-        const name = normalize(header);
-        return name.includes(normalize('عدد')) && (name.includes(normalize('افراد')) || name.includes(normalize('مستفيد')));
-      });
-
-      if (!idColumn) throw new Error('لم يتم العثور على عمود رقم الهوية في ملف Excel');
-
-      document.getElementById('familiesCount').textContent = rows.length.toLocaleString('ar');
-      if (individualsColumn) {
-        const total = rows.reduce((sum, row) => sum + parseNumber(row[individualsColumn]), 0);
-        document.getElementById('individualsCount').textContent = total.toLocaleString('ar');
-      } else {
-        document.getElementById('individualsCount').textContent = 'غير متاح';
-      }
-
-      window.excelColumns = { idColumn, statusColumn };
-    }
-
     async function loadDatabase() {
       try {
         const response = await fetch(encodeURI('17-11-2026جميع المستلمين.xlsx'));
-        if (!response.ok) throw new Error('تعذر تحميل الملف المعتمد');
-        const workbook = XLSX.read(new Uint8Array(await response.arrayBuffer()), { type:'array' });
-        processWorkbook(workbook);
+        if (!response.ok) throw new Error('تعذر جلب قاعدة البيانات');
+        const workbook = XLSX.read(new Uint8Array(await response.arrayBuffer()), { type: 'array' });
+        rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+        if (!rows.length) throw new Error('قاعدة البيانات فارغة');
+
+        document.getElementById('familiesCount').textContent = rows.length.toLocaleString('ar');
+
+        const headers = Object.keys(rows[0]);
+        const individualsColumn = headers.find(header => {
+          const name = normalize(header);
+          return name.includes(normalize('عدد')) && (name.includes(normalize('افراد')) || name.includes(normalize('مستفيد')));
+        });
+
+        if (!individualsColumn) {
+          document.getElementById('individualsCount').textContent = 'غير متاح';
+          return;
+        }
+
+        const total = rows.reduce((sum, row) => sum + parseNumber(row[individualsColumn]), 0);
+        document.getElementById('individualsCount').textContent = total.toLocaleString('ar');
       } catch (error) {
-        document.getElementById('familiesCount').textContent = '--';
-        document.getElementById('individualsCount').textContent = '--';
-        showResult(error.message || 'تعذر تحميل قاعدة بيانات الاستفادة.', 'error');
+        document.getElementById('familiesCount').textContent = 'غير متاح';
+        document.getElementById('individualsCount').textContent = 'غير متاح';
+        showResult('تعذر تحميل قاعدة البيانات الحالية.', 'error');
       }
     }
 
     function checkStatus() {
       const id = normalize(idInput.value);
       if (!id) { showResult('يرجى إدخال رقم الهوية.', 'error'); idInput.focus(); return; }
-      if (!rows.length) { showResult('قاعدة بيانات الاستفادة غير متاحة حاليًا.', 'error'); return; }
+      if (!rows.length) { showResult('قاعدة البيانات غير متاحة حالياً.', 'error'); return; }
 
-      const { idColumn, statusColumn } = window.excelColumns;
+      const headers = Object.keys(rows[0]);
+      const idColumn = headers.find(header => normalize(header).includes(normalize('هوية'))) || headers.find(header => normalize(header).includes(normalize('رقم')));
+      const statusColumn = headers.find(header => normalize(header).includes(normalize('استفادة'))) || headers.find(header => normalize(header).includes(normalize('حالة')));
+
+      if (!idColumn) { showResult('تعذر العثور على عمود رقم الهوية في قاعدة البيانات.', 'error'); return; }
+
       const record = rows.find(row => normalize(row[idColumn]) === id);
-      if (!record) { showResult(`رقم الهوية ${id} غير موجود في البيانات المعتمدة.`, 'error'); return; }
+      if (!record) { showResult(`رقم الهوية ${id} غير موجود في البيانات.`, 'error'); return; }
 
       const status = statusColumn ? String(record[statusColumn] ?? '').trim() : '';
       showResult(status ? `حالة الاستفادة: ${status}` : 'تم العثور على رقم الهوية في البيانات المعتمدة.', 'success');
