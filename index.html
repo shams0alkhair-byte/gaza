@@ -1,94 +1,358 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>فريق شمس الخير - فحص حالة الاستفادة</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<style>
-  body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; background: #f9f9f9; max-width: 600px; margin: auto; }
-  header { text-align: center; margin-bottom: 20px; }
-  img.logo { max-width: 150px; margin-bottom: 10px; }
-  h1 { margin: 0 0 5px 0; font-size: 24px; color: #333; }
-  p.team-info { color: #555; margin-top: 0; font-size: 16px; }
-  input, button { padding: 12px; font-size: 16px; margin: 10px 0; width: 100%; box-sizing: border-box; }
-  #result { margin-top: 20px; font-weight: bold; font-size: 18px; color: #222; min-height: 50px; }
-  label { font-weight: bold; }
-  .file-uploader { margin-bottom: 20px; }
-  button { cursor: pointer; background-color: #f4a261; border: none; color: white; transition: background-color 0.3s; }
-  button:hover { background-color: #e07b39; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#123d2b" />
+  <meta name="description" content="فريق شمس الخير — فحص حالة الاستفادة للمستفيدين." />
+  <title>فريق شمس الخير | فحص الاستفادة</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #123d2b;
+      --green-2: #1b563b;
+      --green-light: #eaf2ec;
+      --gold: #d7a640;
+      --ink: #203128;
+      --muted: #64736a;
+      --paper: #fffefa;
+      --line: #e4e9e3;
+      --shadow: 0 18px 50px rgba(18, 61, 43, .10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f7f3;
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    .topbar {
+      background: var(--green);
+      color: #fff;
+      padding: 10px 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+    .topbar span { color: #f2d48e; }
+    .site-header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      width: min(1120px, calc(100% - 40px));
+      min-height: 102px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .logo {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #e8d39b;
+      background: white;
+    }
+    .brand h1 { margin: 0; color: var(--green); font-size: 23px; line-height: 1.35; }
+    .brand p { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .header-note { color: var(--green-2); font-weight: 700; font-size: 14px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background: linear-gradient(115deg, rgba(14, 53, 37, .98), rgba(27, 86, 59, .93));
+    }
+    .hero::after {
+      content: "✦";
+      position: absolute;
+      left: max(4%, calc((100% - 1120px) / 2));
+      top: -78px;
+      color: rgba(232, 198, 119, .13);
+      font-size: 330px;
+      line-height: 1;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+      min-height: 245px;
+      padding: 40px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .hero-copy { max-width: 650px; }
+    .eyebrow { color: #f1d48d; font-size: 14px; font-weight: 700; }
+    .hero h2 { margin: 8px 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.3; }
+    .hero p { margin: 0; color: #e1ece4; font-size: 16px; }
+    .hero-badge {
+      flex: 0 0 auto;
+      width: 118px;
+      height: 118px;
+      border: 1px solid rgba(241, 212, 141, .7);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #f1d48d;
+      font-size: 48px;
+      background: rgba(255,255,255,.06);
+    }
+
+    main { width: min(760px, calc(100% - 32px)); margin: -28px auto 60px; position: relative; z-index: 2; }
+    .checker-card {
+      background: var(--paper);
+      padding: clamp(22px, 5vw, 38px);
+      border: 1px solid rgba(228, 233, 227, .9);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card-heading { margin-bottom: 24px; }
+    .card-heading h2 { margin: 0; font-size: 23px; color: var(--green); }
+    .card-heading p { margin: 5px 0 0; color: var(--muted); font-size: 14px; }
+    .section-label { display: block; margin-bottom: 9px; font-size: 15px; font-weight: 700; }
+    .upload-box {
+      display: block;
+      padding: 22px;
+      border: 2px dashed #b8cbbd;
+      border-radius: 13px;
+      background: #f8fbf8;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-box:hover, .upload-box:focus-within { border-color: var(--green-2); background: var(--green-light); }
+    .upload-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 8px;
+      display: grid;
+      place-items: center;
+      color: var(--green-2);
+      background: #e7f0e8;
+      border-radius: 50%;
+      font-size: 23px;
+    }
+    .upload-title { display: block; color: var(--green); font-weight: 700; }
+    .upload-hint { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    #fileInput { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+    #fileName { display: block; min-height: 24px; margin-top: 9px; color: var(--green-2); font-size: 13px; }
+    .privacy-note { margin: 10px 0 24px; color: var(--muted); font-size: 12px; }
+    .privacy-note strong { color: var(--green-2); }
+    .divider { height: 1px; margin: 22px 0; background: var(--line); }
+    .id-input {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 15px;
+      border: 1px solid #cbd6ce;
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .id-input:focus { border-color: var(--green-2); box-shadow: 0 0 0 3px rgba(27, 86, 59, .12); }
+    .check-button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #243328;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+    .check-button:hover { background: #c69630; transform: translateY(-1px); }
+    .check-button:focus-visible { outline: 3px solid #8a641c; outline-offset: 3px; }
+    #result {
+      display: none;
+      margin-top: 20px;
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: var(--green-light);
+      color: var(--green);
+      font-weight: 700;
+      white-space: pre-line;
+    }
+    #result.visible { display: block; }
+    #result.error { background: #fff0ed; color: #8a3024; }
+
+    .contact-strip {
+      width: min(1000px, calc(100% - 32px));
+      margin: 0 auto 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .contact-strip a { text-decoration: none; }
+    .contact-strip a:hover { color: var(--green-2); text-decoration: underline; }
+    footer { padding: 17px 20px; background: #eaf0eb; color: #64736a; text-align: center; font-size: 12px; }
+
+    @media (max-width: 600px) {
+      .header-inner { width: calc(100% - 28px); min-height: 86px; }
+      .logo { width: 58px; height: 58px; }
+      .brand { gap: 10px; }
+      .brand h1 { font-size: 18px; }
+      .brand p { max-width: 215px; font-size: 11px; }
+      .header-note { display: none; }
+      .hero-inner { width: calc(100% - 32px); min-height: 210px; padding: 30px 0; }
+      .hero-badge { width: 70px; height: 70px; font-size: 30px; }
+      .hero p { font-size: 14px; }
+      main { margin-top: -20px; }
+      .checker-card { border-radius: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
 </head>
 <body>
+  <div class="topbar"><span>معاً نصنع الفرق</span> · من قلب غزة نزرع الأمل ونغرس الخير</div>
 
-<header>
-  <img class="logo" src="https://scontent.fjrs25-1.fna.fbcdn.net/v/t39.30808-6/763098482_1346613160918512_2508498599261739170_n.jpg?stp=dst-jpg_tt6&cstp=mx1983x793&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=FThExkgBQjIQ7kNvwHUPJyt&_nc_oc=AdqgUyD4Ln7KaEv_5BHQfQ4oXxtO5aFPY-RBcPaIstEUfgrO0nXPfx9L0_zVO_DA2AA&_nc_zt=23&_nc_ht=scontent.fjrs25-1.fna&_nc_gid=-cfpY3f73Jt5MqwllglECQ&_nc_ss=7b389&oh=00_AQUhdKhLwiTzZMLe9wGx6YXX2RddHBRJLgvU3m7d05XBZA&oe=6B134507" alt="شعار فريق شمس الخير" />
-  <h1>فريق شمس الخير</h1>
-  <p class="team-info">فريق يعمل من أجل الخير والمساعدة ضمن المجتمع</p>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img class="logo" src="https://scontent.fjrs25-1.fna.fbcdn.net/v/t39.30808-6/763098482_1346613160918512_2508498599261739170_n.jpg?stp=dst-jpg_tt6&cstp=mx1983x793&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=FThExkgBQjIQ7kNvwHUPJyt&_nc_oc=AdqgUyD4Ln7KaEv_5BHQfQ4oXxtO5aFPY-RBcPaIstEUfgrO0nXPfx9L0_zVO_DA2AA&_nc_zt=23&_nc_ht=scontent.fjrs25-1.fna&_nc_gid=-cfpY3f73Jt5MqwllglECQ&_nc_ss=7b389&oh=00_AQUhdKhLwiTzZMLe9wGx6YXX2RddHBRJLgvU3m7d05XBZA&oe=6B134507" alt="شعار فريق شمس الخير" />
+        <div>
+          <h1>فريق شمس الخير</h1>
+          <p>فريق إغاثي من فلسطين · قطاع غزة</p>
+        </div>
+      </div>
+      <div class="header-note">نعمل من أجل الإنسان والأمل</div>
+    </div>
+  </header>
 
-<section class="file-uploader">
-  <label for="fileInput">رفع ملف Excel يحتوي على بيانات المستفيدين (عمود "رقم الهوية" و "الاستفادة"):</label><br />
-  <input type="file" id="fileInput" accept=".xlsx, .xls" />
-</section>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">فريق شمس الخير · قطاع غزة</div>
+        <h2 id="hero-title">من قلب غزة نزرع الأمل</h2>
+        <p>استعلم بسهولة عن حالة الاستفادة باستخدام رقم الهوية.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">☀</div>
+    </div>
+  </section>
 
-<section class="id-checker">
-  <label for="idInput">أدخل رقم الهوية للفحص:</label>
-  <input type="text" id="idInput" placeholder="رقم الهوية" />
-  <button id="checkBtn">فحص الاستفادة</button>
-</section>
+  <main>
+    <section class="checker-card" aria-labelledby="checker-title">
+      <div class="card-heading">
+        <h2 id="checker-title">فحص حالة الاستفادة</h2>
+        <p>ارفع ملف بيانات المستفيدين، ثم أدخل رقم الهوية للتحقق.</p>
+      </div>
 
-<div id="result"></div>
+      <label class="section-label" for="fileInput">ملف بيانات المستفيدين</label>
+      <label class="upload-box" for="fileInput">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span class="upload-title">اضغط هنا لاختيار ملف Excel</span>
+        <span class="upload-hint">الصيغ المدعومة: .xlsx و .xls</span>
+        <span id="fileName">لم يتم اختيار ملف بعد</span>
+      </label>
+      <input type="file" id="fileInput" accept=".xlsx,.xls" aria-label="اختيار ملف Excel" />
+      <p class="privacy-note"><strong>خصوصيتك مهمة:</strong> تتم قراءة الملف داخل متصفحك ولا يتم رفعه إلى الموقع.</p>
 
-<script>
-let jsonData = [];
+      <div class="divider"></div>
 
-document.getElementById('fileInput').addEventListener('change', function(e) {
-  const file = e.target.files[0];
-  if (!file) {
-    alert("يرجى اختيار ملف.");
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = function(evt) {
-    try {
-      const data = new Uint8Array(evt.target.result);
-      const workbook = XLSX.read(data, {type: 'array'});
-      const firstSheetName = workbook.SheetNames[0];
-      const worksheet = workbook.Sheets[firstSheetName];
-      jsonData = XLSX.utils.sheet_to_json(worksheet, {defval: ""});
-      document.getElementById('result').textContent = "تم تحميل البيانات بنجاح، يمكنك فحص رقم الهوية الآن.";
-    } catch (error) {
-      document.getElementById('result').textContent = "خطأ في قراءة الملف. يرجى التأكد من تنسيق ملف Excel.";
+      <label class="section-label" for="idInput">أدخل رقم الهوية للفحص</label>
+      <input class="id-input" type="text" id="idInput" placeholder="اكتب رقم الهوية هنا" autocomplete="off" inputmode="numeric" />
+      <button class="check-button" id="checkBtn" type="button">فحص الاستفادة</button>
+      <div id="result" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <nav class="contact-strip" aria-label="معلومات التواصل">
+    <a href="https://www.facebook.com/Shams0AlKhair" target="_blank" rel="noopener noreferrer">فيسبوك: Shams0AlKhair</a>
+    <a href="https://www.instagram.com/shamsalkhair.gaza" target="_blank" rel="noopener noreferrer">إنستغرام: shamsalkhair.gaza</a>
+    <a href="mailto:shamsalkhair@hotmail.com">البريد الإلكتروني</a>
+    <a href="tel:+970597612206">هاتف: 00970 597 612206</a>
+    <a href="https://www.shamsalkhair.com" target="_blank" rel="noopener noreferrer">الموقع الإلكتروني</a>
+  </nav>
+
+  <footer>فريق شمس الخير · نعمل من أجل الأمل والخير</footer>
+
+  <script>
+    let jsonData = [];
+    const fileInput = document.getElementById('fileInput');
+    const resultDiv = document.getElementById('result');
+
+    function showResult(message, isError = false) {
+      resultDiv.textContent = message;
+      resultDiv.classList.add('visible');
+      resultDiv.classList.toggle('error', isError);
     }
-  };
-  reader.readAsArrayBuffer(file);
-});
 
-document.getElementById('checkBtn').addEventListener('click', function() {
-  const idToCheck = document.getElementById('idInput').value.trim();
-  const resultDiv = document.getElementById('result');
+    fileInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
 
-  if (!idToCheck) {
-    alert("يرجى إدخال رقم الهوية.");
-    return;
-  }
-  if (jsonData.length === 0) {
-    alert("يرجى رفع ملف بيانات المستفيدين أولاً.");
-    return;
-  }
+      document.getElementById('fileName').textContent = file.name;
+      jsonData = [];
 
-  // ابحث عن السجل بناءً على رقم الهوية (احتمال وجود أعمدة مختلفة: تأكدوا من اسم العمود في ملف Excel)
-  const record = jsonData.find(row => String(row["رقم الهوية"]).trim() === idToCheck);
+      const reader = new FileReader();
+      reader.onload = function(loadEvent) {
+        try {
+          const workbook = XLSX.read(new Uint8Array(loadEvent.target.result), { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          if (!firstSheetName) throw new Error('لا توجد ورقة بيانات');
 
-  if (record) {
-    const status = record["الاستفادة"] || "غير محددة";
-    resultDiv.innerHTML = `رقم الهوية: <strong>${idToCheck}</strong><br>حالة الاستفادة: <strong>${status}</strong>`;
-  } else {
-    resultDiv.textContent = `رقم الهوية ${idToCheck} غير موجود في البيانات.`;
-  }
-});
-</script>
+          const worksheet = workbook.Sheets[firstSheetName];
+          const rows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
+          if (!rows.length) throw new Error('الملف لا يحتوي على بيانات');
 
+          jsonData = rows;
+          showResult('تم تحميل البيانات بنجاح. يمكنك الآن فحص رقم الهوية.');
+        } catch (error) {
+          showResult('تعذرت قراءة الملف. تأكد من تنسيق Excel ووجود بيانات في الورقة الأولى.', true);
+        }
+      };
+      reader.onerror = function() {
+        showResult('حدث خطأ أثناء فتح الملف. يرجى المحاولة مرة أخرى.', true);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById('checkBtn').addEventListener('click', function() {
+      const idToCheck = document.getElementById('idInput').value.trim();
+      if (!idToCheck) {
+        showResult('يرجى إدخال رقم الهوية.', true);
+        document.getElementById('idInput').focus();
+        return;
+      }
+      if (!jsonData.length) {
+        showResult('يرجى اختيار ملف بيانات المستفيدين أولاً.', true);
+        return;
+      }
+
+      const record = jsonData.find(row => String(row['رقم الهوية'] ?? '').trim() === idToCheck);
+      if (record) {
+        const status = String(record['الاستفادة'] || 'غير محددة');
+        showResult(`رقم الهوية: ${idToCheck}\nحالة الاستفادة: ${status}`);
+      } else {
+        showResult(`رقم الهوية ${idToCheck} غير موجود في البيانات.`, true);
+      }
+    });
+
+    document.getElementById('idInput').addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') document.getElementById('checkBtn').click();
+    });
+  </script>
 </body>
 </html>
