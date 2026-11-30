@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b43">
+  <title>طلب تسجيل | فريق شمس الخير</title>
+  <style>
+    :root { --green:#176b43; --dark:#0d4f32; --gold:#d7a83f; --ink:#17352a; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink); background:linear-gradient(135deg,#edf5ef,#fbfaf4 55%,#eee7d2); }
+    .topbar { background:var(--green); color:#fff; text-align:center; padding:10px 16px; font-size:14px; }
+    main { max-width:860px; margin:auto; padding:28px 16px; }
+    header, .panel { background:#fff; border:1px solid #d7a83f55; border-radius:18px; padding:22px; box-shadow:0 12px 32px #1e46321a; margin-bottom:18px; }
+    h1 { margin:0 0 8px; color:var(--green); font-size:26px; }
+    h2 { margin:0 0 12px; color:var(--green); font-size:20px; }
+    p { line-height:1.8; margin:8px 0; }
+    .notice { background:#fff8e8; border-right:4px solid var(--gold); padding:12px 14px; border-radius:8px; }
+    ul { margin:8px 0; padding-right:22px; line-height:2; }
+    form { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    label { display:block; font-weight:bold; font-size:14px; }
+    input, select { display:block; width:100%; margin-top:7px; padding:12px; border:1px solid #ccd9d0; border-radius:10px; font:inherit; background:#fff; }
+    input:focus, select:focus { outline:2px solid #176b4333; border-color:var(--green); }
+    .wide { grid-column:1/-1; }
+    .consent { display:flex; align-items:flex-start; gap:9px; font-weight:normal; line-height:1.7; }
+    .consent input { width:auto; margin:4px 0 0; }
+    button { border:0; border-radius:10px; background:var(--green); color:#fff; padding:13px 22px; font:inherit; font-weight:bold; cursor:pointer; }
+    button:hover { background:var(--dark); }
+    #message { display:none; padding:12px; border-radius:10px; background:#edf7f1; color:var(--dark); line-height:1.8; }
+    .back { color:var(--green); font-weight:bold; text-decoration:none; }
+    footer { text-align:center; color:#718078; padding:14px; font-size:13px; }
+    @media(max-width:620px) { main { padding:16px 12px; } header,.panel { padding:17px; } form { grid-template-columns:1fr; } .wide { grid-column:auto; } h1 { font-size:22px; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">فريق شمس الخير | طلب تسجيل للاستفادة</div>
+  <main>
+    <header>
+      <h1>استمارة التسجيل</h1>
+      <p>يرجى مراجعة المتطلبات وإدخال المعلومات الضرورية فقط.</p>
+      <p class="notice"><strong>نسخة معاينة:</strong> هذا النموذج غير مرتبط بخادم، ولا يرسل أو يحفظ البيانات. لا تدخلوا معلومات حقيقية أو أرقام هوية في هذه النسخة.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="requirementsTitle">
+      <h2 id="requirementsTitle">متطلبات التسجيل المبدئية</h2>
+      <ul>
+        <li>أن يكون مقدم الطلب من الأسر المقيمة في قطاع غزة، وفق معايير البرنامج المعلن.</li>
+        <li>تعبئة بيانات التواصل ومعلومات الأسرة المطلوبة بدقة.</li>
+        <li>قد يطلب فريق التسجيل مستندًا لإثبات المعلومات عند الحاجة، عبر قناة آمنة يحددها الفريق.</li>
+        <li>تُراجع الطلبات يدويًا؛ وأي اختلاف في البيانات يحتاج إلى تحقق ولا يؤدي إلى رفض آلي.</li>
+      </ul>
+      <p class="notice">هذه متطلبات مقترحة للعرض وليست شروط أهلية نهائية؛ يرجى اعتمادها أو تعديلها من إدارة الفريق قبل نشر التسجيل الفعلي.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="formTitle">
+      <h2 id="formTitle">بيانات مقدم الطلب</h2>
+      <form id="registrationForm">
+        <label>الاسم الكامل
+          <input name="fullName" type="text" autocomplete="name" required>
+        </label>
+        <label>رقم الهوية (للمعاينة فقط)
+          <input name="nationalId" type="text" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <label>رقم الهاتف
+          <input name="phone" type="tel" autocomplete="tel" required>
+        </label>
+        <label>المحافظة / المنطقة
+          <input name="area" type="text" required>
+        </label>
+        <label>عدد أفراد الأسرة
+          <input name="householdSize" type="number" min="1" max="50" required>
+        </label>
+        <label>الحالة الاجتماعية
+          <select name="maritalStatus" required>
+            <option value="">اختر الحالة</option>
+            <option>أعزب/عزباء</option>
+            <option>متزوج/ة</option>
+            <option>أرمل/ة</option>
+            <option>مطلق/ة</option>
+            <option>أفضل عدم الإجابة</option>
+          </select>
+        </label>
+        <label class="wide">نوع المساعدة المطلوبة
+          <select name="aidType" required>
+            <option value="">اختر نوع المساعدة</option>
+            <option>مساعدة غذائية</option>
+            <option>إيواء ومأوى</option>
+            <option>دعم نفسي واجتماعي</option>
+            <option>مساعدة أخرى</option>
+          </select>
+        </label>
+        <label class="consent wide">
+          <input type="checkbox" required>
+          <span>أفهم أن هذه نسخة تجريبية، وأوافق على استخدام بيانات وهمية لمعاينة شكل الاستمارة فقط.</span>
+        </label>
+        <button class="wide" type="submit">معاينة إرسال الطلب</button>
+        <div id="message" class="wide" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+    <a class="back" href="index.html">العودة إلى الصفحة الرئيسية</a>
+    <footer>فريق شمس الخير | لا ترسلوا صور الهويات أو البيانات الحقيقية عبر نسخة المعاينة.</footer>
+  </main>
+  <script>
+    document.getElementById('registrationForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const message = document.getElementById('message');
+      message.textContent = 'اكتملت معاينة النموذج فقط. لم يتم إرسال البيانات أو حفظها. يلزم ربطه بخادم آمن ومراجعة سياسة الخصوصية قبل استقبال طلبات حقيقية.';
+      message.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
