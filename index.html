@@ -10,7 +10,12 @@
     :root { --green:#176b43; --dark:#0d4f32; --gold:#d7a83f; --ink:#17352a; }
     * { box-sizing:border-box; }
     body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink); background:linear-gradient(135deg,#edf5ef,#fbfaf4 55%,#eee7d2); }
-    .topbar { background:var(--green); color:#fff; text-align:center; padding:9px 16px; font-size:13px; }
+    .topbar { background:var(--green); color:#fff; padding:9px 16px; }
+    .site-nav { max-width:1100px; margin:auto; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+    .site-nav a { display:inline-block; border:1px solid rgba(255,255,255,.35); border-radius:999px; padding:8px 16px; color:#fff; text-decoration:none; font-size:14px; font-weight:bold; transition:background .2s,color .2s; }
+    .site-nav a:hover, .site-nav a:focus-visible { background:#fff; color:var(--green); outline:none; }
+    .site-nav a.partner-link { background:var(--gold); border-color:var(--gold); }
+    .site-nav a.partner-link:hover, .site-nav a.partner-link:focus-visible { background:#c79631; color:#fff; }
     .page { max-width:980px; margin:auto; padding:28px 18px 18px; }
     header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:22px; flex-wrap:wrap; }
     .brand { display:flex; align-items:center; gap:14px; }
@@ -45,6 +50,9 @@
     .contact a:hover { text-decoration:underline; }
     footer { border-top:1px solid #dde6df; padding:17px 0; text-align:center; color:#718078; font-size:13px; }
     @media(max-width:700px) {
+      .topbar { padding:8px; }
+      .site-nav { gap:6px; }
+      .site-nav a { padding:8px 11px; font-size:13px; }
       .page { padding:18px 12px; }
       .logo { width:60px; height:60px; }
       .brand h1 { font-size:21px; }
@@ -60,9 +68,17 @@
   </style>
 </head>
 <body>
-  <div class="topbar">من قلب غزة نزرع الأمل ونغرس الخير</div>
+  <nav class="topbar" aria-label="القائمة الرئيسية">
+    <div class="site-nav">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">اتصل بنا</a>
+      <a href="#projects">مشاريعنا</a>
+      <a class="partner-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdy7crAHzcjiXGTKLRtWBveYtQIz-ZOiD862dsBpF6_Eb5FcA/viewform?usp=header" target="_blank" rel="noopener noreferrer">كن شريكًا</a>
+    </div>
+  </nav>
   <main class="page">
-    <header>
+    <header id="about">
       <div class="brand">
         <img class="logo" src="الشعار.jpg" alt="شعار فريق شمس الخير">
         <div><h1>فريق شمس الخير</h1><p>فريق إغاثي من فلسطين – قطاع غزة</p></div>
@@ -70,7 +86,7 @@
       <a class="register-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdy7crAHzcjiXGTKLRtWBveYtQIz-ZOiD862dsBpF6_Eb5FcA/viewform?usp=header" target="_blank" rel="noopener noreferrer">التسجيل عبر نموذج جوجل</a>
     </header>
 
-    <section class="hero" aria-hidden="true"></section>
+    <section class="hero" id="home" aria-label="الرئيسية"></section>
 
     <section class="card">
       <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>أدخل رقم الهوية لعرض الحالة المسجلة في قاعدة البيانات</p></div>
@@ -85,14 +101,14 @@
       </div>
     </section>
 
-    <section class="features" aria-label="مجالات عمل الفريق">
+    <section class="features" id="projects" aria-label="مجالات عمل الفريق ومشاريعه">
       <div class="feature"><b>✦</b>مساعدات غذائية</div>
       <div class="feature"><b>⌂</b>الإيواء والمأوى</div>
       <div class="feature"><b>♥</b>الدعم النفسي والاجتماعي</div>
       <div class="feature"><b>⌖</b>أنشطة تنموية</div>
     </section>
 
-    <section class="contact" aria-label="بيانات التواصل">
+    <section class="contact" id="contact" aria-label="بيانات التواصل">
       <strong>التواصل:</strong>
       <a href="https://www.facebook.com/Shams0AlKhair" target="_blank" rel="noopener noreferrer">فيسبوك</a>
       <a href="https://www.instagram.com/shamsalkhair.gaza" target="_blank" rel="noopener noreferrer">إنستغرام</a>
