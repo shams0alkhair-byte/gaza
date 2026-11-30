@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>فحص حالة الاستفادة - فريق شمس الخير</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; direction: rtl; max-width: 500px; margin: auto; }
+  input, button { padding: 10px; font-size: 16px; margin: 10px 0; width: 100%; box-sizing: border-box; }
+  #result { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>فحص حالة الاستفادة</h2>
+
+<script>
+const excelFileUrl = "رابط_الملف_الخاص_بكم.xlsx";
+</script>
+
+<label>ادخل رقم الهوية:</label>
+<input type="text" id="idInput" placeholder="رقم الهوية" />
+
+<button id="checkBtn">فحص</button>
+
+<div id="result"></div>
+
+<script>
+let jsonData = [];
+
+async function loadExcelData(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    alert('خطأ في تحميل بيانات المستفيدين.');
+    return;
+  }
+  const arrayBuffer = await response.arrayBuffer();
+  const data = new Uint8Array(arrayBuffer);
+  const workbook = XLSX.read(data, {type: 'array'});
+  const firstSheetName = workbook.SheetNames[0];
+  const worksheet = workbook.Sheets[firstSheetName];
+  jsonData = XLSX.utils.sheet_to_json(worksheet, {defval: ""});
+}
+
+loadExcelData(excelFileUrl);
+
+document.getElementById('checkBtn').addEventListener('click', function() {
+  const idToCheck = document.getElementById('idInput').value.trim();
+  const resultDiv = document.getElementById('result');
+
+  if (!idToCheck) {
+    alert("يرجى إدخال رقم الهوية.");
+    return;
+  }
+  if (jsonData.length === 0) {
+    resultDiv.innerHTML = "لا توجد بيانات محملة بعد، يرجى المحاولة لاحقاً.";
+    return;
+  }
+
+  const record = jsonData.find(row => String(row["رقم الهوي��"]).trim() === idToCheck);
+
+  if (record) {
+    resultDiv.innerHTML = `رقم الهوية <strong>${idToCheck}</strong> موجود.<br />حالة الاستفادة: <strong>${record["الاستفادة"]}</strong>`;
+  } else {
+    resultDiv.innerHTML = `رقم الهوية <strong>${idToCheck}</strong> غير موجود في البيانات.`;
+  }
+});
+</script>
+
+</body>
+</html>
