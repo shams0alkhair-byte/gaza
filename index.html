@@ -1,22 +1,65 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#176b43" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b43">
   <title>فريق شمس الخير | فحص الاستفادة</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <style>
-    :root{--green:#176b43;--dark:#0d4f32;--gold:#d7a83f;--ink:#17352a}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(135deg,#edf5ef,#fbfaf4 55%,#eee7d2)}
-    .topbar{background:var(--green);color:white;text-align:center;padding:9px 16px;font-size:13px}.page{max-width:980px;margin:auto;padding:28px 18px 18px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:14px}.logo{width:76px;height:76px;border-radius:50%;border:3px solid var(--gold);background:#fff;object-fit:cover}.brand h1{margin:0;color:var(--green);font-size:27px}.brand p{margin:5px 0 0;color:#63766d;font-size:14px}
-    .hero{min-height:250px;border-radius:26px;display:flex;align-items:center;padding:35px 40px;color:white;background:linear-gradient(115deg,rgba(10,74,45,.97),rgba(23,107,67,.83)),#176b43;box-shadow:0 18px 45px #176b4328}.hero>div{max-width:620px}.eyebrow{display:inline-block;padding:6px 13px;border:1px solid #ffffff44;border-radius:20px;color:#f6cf72;font-size:13px}.hero h2{margin:12px 0;font-size:36px}.hero p{line-height:1.9;color:#edf7f1}
-    .card{max-width:720px;margin:-22px auto 28px;position:relative;background:#fff;border:1px solid #d7a83f55;border-radius:20px;padding:25px;box-shadow:0 16px 40px #1e46321f}.card-head{text-align:center;margin-bottom:18px}.card-head h3{margin:0 0 6px;font-size:21px}.card-head p{margin:0;color:#708078;font-size:13px}
-    .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.stat{background:#edf5ef;border:1px solid #d7e7dc;border-radius:14px;padding:15px 10px;text-align:center}.stat strong{display:block;color:var(--green);font-size:28px}.stat span{color:#64736b;font-size:13px}
-    .fields{display:grid;grid-template-columns:1fr auto;gap:10px}input{width:100%;border:1.5px solid #dfe7e2;border-radius:12px;padding:14px 16px;font:inherit;font-size:16px;outline:none}input:focus{border-color:#75a889;box-shadow:0 0 0 4px #176b4314}button{border:0;border-radius:12px;background:var(--gold);color:white;font:inherit;font-weight:bold;padding:0 25px;cursor:pointer}button:hover{background:#c79631}#result{margin-top:14px;min-height:36px;border-radius:12px;text-align:center;line-height:1.8}#result.success,#result.error{padding:12px}#result.success{background:#edf7f1;color:var(--dark);border:1px solid #bfe0cb}#result.error{background:#fff6f3;color:#9b3d30;border:1px solid #f1c9be}
-    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 28px}.feature{background:#fff;border:1px solid #e8ede9;border-radius:15px;padding:17px 9px;text-align:center;font-size:14px;font-weight:bold}.feature b{display:block;color:var(--green);font-size:22px;margin-bottom:5px}footer{border-top:1px solid #dde6df;padding:17px 0;text-align:center;color:#718078;font-size:13px}
-    @media(max-width:700px){.page{padding:18px 12px}.logo{width:60px;height:60px}.brand h1{font-size:21px}.brand p{font-size:12px}.hero{min-height:220px;padding:26px 22px}.hero h2{font-size:28px}.card{margin-top:-12px;padding:18px}.fields{grid-template-columns:1fr}button{height:48px}.features{grid-template-columns:1fr 1fr}}
+    :root { --green:#176b43; --dark:#0d4f32; --gold:#d7a83f; --ink:#17352a; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:Tahoma,Arial,sans-serif; color:var(--ink); background:linear-gradient(135deg,#edf5ef,#fbfaf4 55%,#eee7d2); }
+    .topbar { background:var(--green); color:#fff; text-align:center; padding:9px 16px; font-size:13px; }
+    .page { max-width:980px; margin:auto; padding:28px 18px 18px; }
+    header { display:flex; align-items:center; margin-bottom:22px; }
+    .brand { display:flex; align-items:center; gap:14px; }
+    .logo { width:76px; height:76px; border-radius:50%; border:3px solid var(--gold); background:#fff; object-fit:cover; }
+    .brand h1 { margin:0; color:var(--green); font-size:27px; }
+    .brand p { margin:5px 0 0; color:#63766d; font-size:14px; }
+    .hero { min-height:250px; border-radius:26px; display:flex; align-items:center; padding:35px 40px; color:#fff; background:linear-gradient(115deg,rgba(10,74,45,.97),rgba(23,107,67,.83)),#176b43; box-shadow:0 18px 45px #176b4328; }
+    .hero > div { max-width:620px; }
+    .eyebrow { display:inline-block; padding:6px 13px; border:1px solid #ffffff44; border-radius:20px; color:#f6cf72; font-size:13px; }
+    .hero h2 { margin:12px 0; font-size:36px; }
+    .hero p { line-height:1.9; color:#edf7f1; }
+    .card { max-width:720px; margin:-22px auto 28px; position:relative; background:#fff; border:1px solid #d7a83f55; border-radius:20px; padding:25px; box-shadow:0 16px 40px #1e46321f; }
+    .card-head { text-align:center; margin-bottom:18px; }
+    .card-head h3 { margin:0 0 6px; font-size:21px; }
+    .card-head p { margin:0; color:#708078; font-size:13px; }
+    .upload-row { margin-bottom:14px; display:flex; align-items:center; gap:10px; }
+    .upload-row label { color:#63766d; font-size:13px; white-space:nowrap; }
+    input[type="file"] { width:100%; border:1.5px solid #dfe7e2; border-radius:12px; padding:9px; background:#fff; font:inherit; }
+    .fields { display:grid; grid-template-columns:1fr auto; gap:10px; }
+    input[type="text"] { width:100%; border:1.5px solid #dfe7e2; border-radius:12px; padding:14px 16px; font:inherit; font-size:16px; outline:none; }
+    input[type="text"]:focus { border-color:#7aa889; box-shadow:0 0 0 4px #176b4314; }
+    button { border:0; border-radius:12px; background:var(--gold); color:#fff; font:inherit; font-weight:bold; padding:0 25px; cursor:pointer; }
+    button:hover { background:#c79631; }
+    #result { margin-top:14px; min-height:36px; border-radius:12px; text-align:center; line-height:1.8; }
+    #result.success, #result.error, #result.info { padding:12px; }
+    #result.success { background:#edf7f1; color:var(--dark); border:1px solid #bfe0cb; }
+    #result.error { background:#fff6f3; color:#9b3d30; border:1px solid #f1c9be; }
+    #result.info { background:#f4f7f5; color:#52635b; border:1px solid #dde7e1; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+    .stat { background:#edf5ef; border:1px solid #d7e7dc; border-radius:14px; padding:15px 10px; text-align:center; }
+    .stat strong { display:block; color:var(--green); font-size:28px; }
+    .stat span { color:#64736b; font-size:13px; }
+    .features { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0 28px; }
+    .feature { background:#fff; border:1px solid #e8ede9; border-radius:15px; padding:17px 9px; text-align:center; font-size:14px; font-weight:bold; }
+    .feature b { display:block; color:var(--green); font-size:22px; margin-bottom:5px; }
+    footer { border-top:1px solid #dde6df; padding:17px 0; text-align:center; color:#718078; font-size:13px; }
+    @media(max-width:700px) {
+      .page { padding:18px 12px; }
+      .logo { width:60px; height:60px; }
+      .brand h1 { font-size:21px; }
+      .brand p { font-size:12px; }
+      .hero { min-height:220px; padding:26px 22px; }
+      .hero h2 { font-size:28px; }
+      .card { margin-top:-12px; padding:18px; }
+      .fields { grid-template-columns:1fr; }
+      button { height:48px; }
+      .upload-row { align-items:stretch; flex-direction:column; }
+      .features { grid-template-columns:1fr 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -24,38 +67,62 @@
   <main class="page">
     <header>
       <div class="brand">
-        <img class="logo" src="https://scontent.fjrs25-1.fna.fbcdn.net/v/t39.30808-6/763098482_1346613160918512_2508498599261739170_n.jpg?stp=dst-jpg_tt6&cstp=mx1983x793&ctp=s960x960&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=FThExkgBQjIQ7kNvwHUPJyt&_nc_oc=AdqgUyD4Ln7KaEv_5BHQfQ4oXxtO5aFPY-RBcPaIstEUfgrO0nXPfx9L0_zVO_DA2AA&_nc_zt=23&_nc_ht=scontent.fjrs25-1.fna&_nc_gid=-cfpY3f73Jt5MqwllglECQ&_nc_ss=7b389&oh=00_AQUhdKhLwiTzZMLe9wGx6YXX2RddHBRJLgvU3m7d05XBZA&oe=6B134507" alt="شعار فريق شمس الخير" />
+        <img class="logo" src="" alt="شعار فريق شمس الخير">
         <div><h1>فريق شمس الخير</h1><p>فريق إغاثي من فلسطين – قطاع غزة</p></div>
       </div>
     </header>
-    <section class="hero"><div><span class="eyebrow">فريق إغاثي إنساني</span><h2>معًا نحو الخير والحياة</h2><p>نعمل على تقديم الدعم والمساندة للمحتاجين، ونؤمن بأن العطاء يزرع الأمل ويصنع فرقًا حقيقيًا في حياة الأسر.</p></div></section>
+
+    <section class="hero">
+      <div><span class="eyebrow">فريق إغاثي إنساني</span><h2>معًا نحو الخير والحياة</h2><p>نعمل على تقديم الدعم والمساعدة للمحتاجين في غزة بإصرار وعمل جماعي مستمر، وتوفر هذه الصفحة وسيلة مستقلة لفحص الاستفادة من ملف الفريق المعتمد.</p></div>
+    </section>
+
     <section class="card">
-      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>أدخل رقم الهوية لعرض الحالة المسجلة في قاعدة البيانات</p></div>
+      <div class="card-head"><h3>فحص حالة الاستفادة</h3><p>ارفع ملف Excel المعتمد أو استخدم الملف المحمّل على الصفحة، ثم أدخل رقم الهوية.</p></div>
+
+      <div class="upload-row">
+        <label for="excelFile">ملف الاستفادة:</label>
+        <input id="excelFile" type="file" accept=".xlsx,.xls">
+      </div>
+
+      <div class="fields">
+        <input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="رقم الهوية" aria-label="رقم الهوية">
+        <button id="checkBtn" type="button">فحص الحالة</button>
+      </div>
+      <div id="result" role="status" aria-live="polite"></div>
+
       <div class="stats" aria-label="إحصاءات المستفيدين">
-        <div class="stat"><strong id="familiesCount">--</strong><span>عدد العائلات المستفيدة</span></div>
+        <div class="stat"><strong id="familiesCount">--</strong><span>عدد الأسر المستفيدة</span></div>
         <div class="stat"><strong id="individualsCount">--</strong><span>عدد الأفراد المستفيدين من الفريق</span></div>
       </div>
-      <div class="fields"><input id="idInput" type="text" inputmode="numeric" autocomplete="off" placeholder="رقم الهوية" aria-label="رقم الهوية" /><button id="checkBtn" type="button">فحص الاستفادة</button></div>
-      <div id="result" role="status" aria-live="polite"></div>
     </section>
+
     <section class="features" aria-label="مجالات عمل الفريق">
-      <div class="feature"><b>✦</b>مساعدات غذائية</div><div class="feature"><b>⌂</b>الإيواء والمأوى</div><div class="feature"><b>♥</b>الدعم النفسي والاجتماعي</div><div class="feature"><b>♧</b>الرعاية والتطوع</div>
+      <div class="feature"><b>✦</b>مساعدات غذائية</div>
+      <div class="feature"><b>⌂</b>الإيواء والمأوى</div>
+      <div class="feature"><b>♥</b>الدعم النفسي والاجتماعي</div>
+      <div class="feature"><b>⌖</b>أنشطة تنموية</div>
     </section>
     <footer>فريق شمس الخير | نعمل من أجل الخير والمساعدة</footer>
   </main>
+
   <script>
     let rows = [];
     const idInput = document.getElementById('idInput');
     const result = document.getElementById('result');
 
-    function normalizeHeader(value) {
-      return String(value).replace(/[\u064B-\u065F\u0670]/g, '').replace(/ـ/g, '').replace(/[أإآ]/g, 'ا').replace(/\s+/g, '').trim();
+    function normalize(value) {
+      return String(value ?? '')
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/ـ/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)))
+        .replace(/[٬,\s]/g, '')
+        .trim();
     }
 
     function parseNumber(value) {
       if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
-      const text = String(value ?? '').replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit))).replace(/[٬,\s]/g, '').replace('٫', '.');
-      const number = Number(text);
+      const number = Number(normalize(value));
       return Number.isFinite(number) ? number : 0;
     }
 
@@ -64,49 +131,75 @@
       result.className = type || '';
     }
 
+    function findHeader(headers, words) {
+      return headers.find(header => {
+        const name = normalize(header);
+        return words.every(word => name.includes(normalize(word)));
+      });
+    }
+
+    function processWorkbook(workbook) {
+      rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
+      if (!rows.length) throw new Error('الملف لا يحتوي على بيانات');
+
+      const headers = Object.keys(rows[0]);
+      const idColumn = findHeader(headers, ['هوية']) || findHeader(headers, ['رقم']);
+      const statusColumn = findHeader(headers, ['استفادة']) || findHeader(headers, ['حالة']);
+      const individualsColumn = headers.find(header => {
+        const name = normalize(header);
+        return name.includes(normalize('عدد')) && (name.includes(normalize('افراد')) || name.includes(normalize('مستفيد')));
+      });
+
+      if (!idColumn) throw new Error('لم يتم العثور على عمود رقم الهوية في ملف Excel');
+
+      document.getElementById('familiesCount').textContent = rows.length.toLocaleString('ar');
+      if (individualsColumn) {
+        const total = rows.reduce((sum, row) => sum + parseNumber(row[individualsColumn]), 0);
+        document.getElementById('individualsCount').textContent = total.toLocaleString('ar');
+      } else {
+        document.getElementById('individualsCount').textContent = 'غير متاح';
+      }
+
+      window.excelColumns = { idColumn, statusColumn };
+      showResult('تم اعتماد ملف Excel بنجاح ويمكن الآن فحص رقم الهوية.', 'success');
+    }
+
     async function loadDatabase() {
       try {
         const response = await fetch(encodeURI('17-11-2026جميع المستلمين.xlsx'));
-        if (!response.ok) throw new Error('تعذر جلب قاعدة البيانات');
-        const workbook = XLSX.read(new Uint8Array(await response.arrayBuffer()), { type: 'array' });
-        rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]], { defval: '' });
-        if (!rows.length) throw new Error('قاعدة البيانات فارغة');
-
-        // كل صف في الملف يمثل عائلة مستفيدة.
-        document.getElementById('familiesCount').textContent = rows.length.toLocaleString('ar');
-
-        // تحديد عمود عدد الأفراد وجمع جميع قيمه.
-        const headers = Object.keys(rows[0]);
-        const individualsColumn = headers.find(header => {
-          const name = normalizeHeader(header);
-          return name.includes('عدد') && (name.includes('افراد') || name.includes('مستفيد'));
-        });
-        if (!individualsColumn) {
-          document.getElementById('individualsCount').textContent = 'غير متاح';
-          showResult('تم تحميل الملف، لكن لم يتم العثور على عمود عدد الأفراد.', 'error');
-          return;
-        }
-        const total = rows.reduce((sum, row) => sum + parseNumber(row[individualsColumn]), 0);
-        document.getElementById('individualsCount').textContent = total.toLocaleString('ar');
+        if (!response.ok) throw new Error('تعذر تحميل الملف المعتمد');
+        const workbook = XLSX.read(new Uint8Array(await response.arrayBuffer()), { type:'array' });
+        processWorkbook(workbook);
       } catch (error) {
-        document.getElementById('familiesCount').textContent = 'غير متاح';
-        document.getElementById('individualsCount').textContent = 'غير متاح';
-        showResult('تعذر تحميل قاعدة البيانات الحالية.', 'error');
+        document.getElementById('familiesCount').textContent = '--';
+        document.getElementById('individualsCount').textContent = '--';
+        showResult('ارفع ملف Excel المعتمد لبدء الفحص.', 'info');
       }
     }
 
     function checkStatus() {
-      const id = idInput.value.trim();
+      const id = normalize(idInput.value);
       if (!id) { showResult('يرجى إدخال رقم الهوية.', 'error'); idInput.focus(); return; }
-      if (!rows.length) { showResult('قاعدة البيانات غير متاحة حالياً.', 'error'); return; }
-      const record = rows.find(row => String(row['رقم ا��هوية'] ?? '').trim() === id);
-      if (!record) { showResult(`رقم الهوية ${id} غير موجود في البيانات.`, 'error'); return; }
-      const status = String(record['الاستفادة'] ?? '').trim() || 'غير محددة';
-      result.className = 'success';
-      const idLine = document.createElement('div'); idLine.textContent = `رقم الهوية: ${id}`;
-      const statusLine = document.createElement('div'); statusLine.textContent = `حالة الاستفادة: ${status}`;
-      result.replaceChildren(idLine, statusLine);
+      if (!rows.length) { showResult('لم يتم اعتماد ملف Excel بعد.', 'error'); return; }
+
+      const { idColumn, statusColumn } = window.excelColumns;
+      const record = rows.find(row => normalize(row[idColumn]) === id);
+      if (!record) { showResult(`رقم الهوية ${id} غير موجود في الملف المعتمد.`, 'error'); return; }
+
+      const status = statusColumn ? String(record[statusColumn] ?? '').trim() : '';
+      showResult(status ? `حالة الاستفادة: ${status}` : 'تم العثور على رقم الهوية في الملف المعتمد.', 'success');
     }
+
+    document.getElementById('excelFile').addEventListener('change', async event => {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const workbook = XLSX.read(await file.arrayBuffer(), { type:'array' });
+        processWorkbook(workbook);
+      } catch (error) {
+        showResult(error.message || 'تعذر قراءة ملف Excel.', 'error');
+      }
+    });
 
     document.getElementById('checkBtn').addEventListener('click', checkStatus);
     idInput.addEventListener('keydown', event => { if (event.key === 'Enter') checkStatus(); });
